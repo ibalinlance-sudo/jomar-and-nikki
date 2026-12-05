@@ -33,6 +33,6 @@ function paper(size, base) {
 }
 
 fs.mkdirSync('public/textures', { recursive: true });
-await linen(512, [76, 26, 38]).webp({ quality: 82 }).toFile('public/textures/linen-burgundy.webp');
+await linen(512, [19, 48, 94]).webp({ quality: 82 }).toFile('public/textures/linen-navy.webp');
 await paper(320, [248, 244, 236]).webp({ quality: 85 }).toFile('public/textures/photo-paper.webp');
 for (const f of fs.readdirSync('public/textures')) console.log(f, Math.round(fs.statSync('public/textures/' + f).size / 1024) + 'K');

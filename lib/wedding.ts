@@ -5,54 +5,57 @@ import type { CustomFont, FontRole, Sizes } from "./theme";
 // ─────────────────────────────────────────────────────────────
 
 export const defaultWedding = {
-  // The site shows the bride first: "Cath & Gener"
-  groom: "Gener",
-  bride: "Cath",
-  groomFull: "Gener", // TODO: full names for the invitation card
-  brideFull: "Cath",
-  monogram: ["C", "G"] as [string, string],
+  // The site shows the groom first: "Jomar & Nikki"
+  groom: "Jomar",
+  bride: "Nikki",
+  groomFull: "Jomar", // TODO: full names for the invitation card
+  brideFull: "Nikki",
+  monogram: ["J", "N"] as [string, string],
   monogramImage: "/monogram/monogram-web.png", // transparent PNG, dark shapes (made from monogram.png)
-  hashtag: "#CATHchuredbyGENER",
+  // the names in calligraphy, shown instead of typed names in the hero and on the opening screen ("" = typed names)
+  namesImage: "/monogram/names-web.png",
+  sealImage: "/monogram/seal-web.webp", // wax seal on the envelope (transparent image, made from seal.png)
+  hashtag: "", // TODO: the couple's wedding hashtag ("" hides it)
 
   // ISO date with Philippine timezone offset (+08:00) — ceremony start
-  dateISO: "2027-01-17T12:30:00+08:00",
-  dateLabel: "January 17, 2027",
+  dateISO: "2027-01-23T09:30:00+08:00",
+  dateLabel: "January 23, 2027",
 
   meta: {
-    title: "Cath & Gener · January 17, 2027",
-    description: "You are cordially invited to celebrate the wedding of Cath & Gener on January 17, 2027 at St. Therese of the Child Jesus Parish, Lipa City.",
-    // link preview shown in Messenger, Viber, WhatsApp, iMessage… (1200×630) — made from public/monogram/LinkPreview.png
+    title: "Jomar & Nikki · January 23, 2027",
+    description: "You are cordially invited to celebrate the wedding of Jomar & Nikki on January 23, 2027 at the Diocesan Shrine and Parish of San Isidro Labrador, Pulilan, Bulacan.",
+    // link preview shown in Messenger, Viber, WhatsApp, iMessage… (1200×630) — made from public/images/details/LinkPreview.png
     image: "/og/link-preview.jpg",
   },
 
   // Background music. TikTok links can't be played directly — save the song as an mp3
   // in /public/music and set e.g. "/music/song.mp3". Source: https://vt.tiktok.com/ZSpDoaxwU/
-  music: "/audio/WALONG%20BILYON%20-%20TJ%20Monterde%20(Wedding%20Version)%20(1)%20(mp3cut.net).mp3", // "Walong Bilyon (Wedding Version)" — TJ Monterde; loops after the envelope opens
+  music: "/audio/Tahanan%20-%20Wedding%20Version%20%28c%29%20El%20Manu%20%26%20Jessy%20Kang%20%5BOfficial%20Audio%5D.mp3", // "Tahanan (Wedding Version)" — El Manu & Jessy Kang; loops after the envelope opens
 
   ceremony: {
     label: "Ceremony",
-    name: "St. Therese of the Child Jesus Parish",
-    address: "Santo Tomas-Lipa Rd, Talisay, Lipa City, 4217 Batangas, Philippines",
-    time: "12:30 PM",
+    name: "Diocesan Shrine and Parish of San Isidro Labrador",
+    address: "National Road, 54 Pulilan Regional Rd, Poblacion, Pulilan, 3005 Bulacan",
+    time: "9:30 AM",
     image: "ceremony",
-    images: ["/images/details/ceremony.jpg", "/images/details/ceremony2.jpg", "/images/details/ceremony3.png"] as string[],
-    mapUrl: "https://maps.app.goo.gl/YEJnsqiBcKgKbgqx8",
+    images: ["/images/details/ceremony.webp", "/images/details/ceremony2.webp"] as string[],
+    mapUrl: "https://maps.app.goo.gl/Vmq541D8KGkxv3qP7",
   },
   reception: {
     label: "Reception",
-    name: "RML Garden Resort and Pavilion",
-    address: "Lipa City, Batangas, Philippines",
+    name: "De Guzman Resort and Pavilion",
+    address: "Tinijero, Pulilan, Bulacan",
     time: "Immediately follows the ceremony",
     image: "reception",
-    images: ["/images/details/reception.png", "/images/details/reception2.png", "/images/details/reception3.jpg"] as string[],
-    mapUrl: "https://maps.app.goo.gl/Mps1cFuqhrH9KUAj8",
+    images: ["/images/details/reception1.webp", "/images/details/reception2.webp"] as string[],
+    mapUrl: "https://maps.app.goo.gl/zuJ2Y1ZfnRDazYin6",
   },
 
   // Save the Date film (YouTube), shown right after the calendar. Paste any YouTube link in the dashboard.
   // thumbnail: picture shown before playing (empty = YouTube's own thumbnail)
   video: {
-    url: "https://youtu.be/nH8F-T9XVC4?si=H54xaErzBrUi-nN7",
-    thumbnail: "/images/landscape/couples%20(14).webp",
+    url: "https://youtu.be/6_MNfNybxA8",
+    thumbnail: "", // YouTube's own thumbnail
     eyebrow: "A little film for you",
     title: "Save the Date",
   },
@@ -65,24 +68,26 @@ export const defaultWedding = {
     chapters: [
       { when: "Once upon a time", title: "The Day We Met", image: "/images/portrait/couples%20(17).webp",
         text: "It began on an ordinary day that turned out to be anything but. A simple hello, a shared laugh, and a conversation that neither of us wanted to end." },
-      { when: "Not long after", title: "Our First Date", image: "/images/portrait/couples%20(19).webp",
+      { when: "Not long after", title: "Our First Date", image: "/images/portrait/couples%20(16).webp",
         text: "Nervous smiles, good food and hours that felt like minutes. By the end of the night we both knew this was the start of something special." },
-      { when: "Through the years", title: "Growing Together", image: "/images/portrait/couples%20(20).webp",
+      { when: "Through the years", title: "Growing Together", image: "/images/portrait/couples%20(13).webp",
         text: "Adventures and quiet days, challenges and celebrations — through every season we learned that home is wherever we are together." },
-      { when: "One unforgettable day", title: "The Question", image: "/images/portrait/couples%20(25).webp",
+      { when: "One unforgettable day", title: "The Question", image: "/images/portrait/couples%20(11).webp",
         text: "With a full heart and a little trembling, one question was asked — and the answer was the easiest “yes” ever spoken." },
-      { when: "January 17, 2027", title: "Forever Begins", image: "/images/portrait/couples%20(27).webp",
+      { when: "January 23, 2027", title: "Forever Begins", image: "/images/portrait/couples%20(10).webp",
         text: "Now we begin our greatest chapter yet, and we would love for you to be there as we say “I do.”" },
     ] as StoryChapter[],
   },
 
   // Order of the day (edit times in the dashboard)
-  schedule: [
-    { time: "12:30 PM", label: "Wedding Ceremony", note: "Parish of St. Therese of the Child Jesus" },
-    { time: "2:00 PM", label: "Photo Session" },
-    { time: "3:00 PM", label: "Cocktail Hour", note: "RML Garden Resort and Pavilion" },
-    { time: "5:30 PM", label: "Dinner Reception" },
-    { time: "7:00 PM", label: "End of Program" },
+  schedule: [ // TODO: confirm the times after the ceremony with the couple
+    { time: "9:00 AM", label: "Guest Arrival", note: "Please be seated before the bridal entrance" },
+    { time: "9:30 AM", label: "Wedding Ceremony", note: "Diocesan Shrine and Parish of San Isidro Labrador" },
+    { time: "10:45 AM", label: "Family & Entourage Photos", note: "At the church, right after the ceremony" },
+    { time: "11:30 AM", label: "Reception Begins", note: "De Guzman Resort and Pavilion" },
+    { time: "12:00 PM", label: "Wedding Lunch" },
+    { time: "1:30 PM", label: "Toasts, First Dance & Program" },
+    { time: "3:00 PM", label: "Send-off" },
   ] as { time: string; label: string; note?: string }[],
 
   // Where to Stay: recommended hotels for out-of-town guests (the section hides itself when the list is empty)
@@ -90,33 +95,47 @@ export const defaultWedding = {
     eyebrow: "For Our Out-of-Town Guests",
     title: "Where to Stay",
     intro:
-      "Travelling from afar to celebrate with us? We are so grateful, and we want you to rest well. Here is a place in Lipa City we recommend for a comfortable stay, close to both the ceremony and the reception.",
-    note: "Rooms may fill up around the wedding date, so we suggest booking early. If you need any help planning your stay, don’t hesitate to reach out to us.",
+      "Coming from out of town to celebrate with us? Thank you for making the trip. Pulilan is where we will say “I do,” so we picked a few places close to the church and the reception, where you can rest well before and after our day.",
+    note: "Rooms may fill up around the wedding date, so we suggest booking early. If you need any help planning your stay, just message us and we’ll gladly help.",
     hotels: [
       {
-        name: "Jet Hotel Lipa City",
-        address: "Lipa City, Batangas",
-        mapUrl: "https://maps.app.goo.gl/C8gXdVwGZb3GjBCd7",
-        note: "A cozy, convenient home base in the city, so you can relax and recharge before and after the celebration.",
-        images: ["/images/details/Hotel.jpg", "/images/details/Hotel2.jpg"],
+        name: "Aerostop Hotel & Restaurant",
+        address: "Plaridel Airport, Lumang Bayan, Plaridel, 3004 Bulacan",
+        mapUrl: "https://maps.app.goo.gl/ce5AGeL46H2ajr7E6",
+        note: "Right by the Plaridel Airport, a short drive from the church. With its own restaurant, it makes for an easy morning: breakfast, get ready, and you’re at the church in time for our 9:30 AM ceremony.",
+        images: ["/images/details/Hotel1.webp"],
+        hidden: false,
+      },
+      {
+        name: "Villa Lorenzo Resort",
+        address: "Poblacion, Pulilan, Bulacan",
+        mapUrl: "https://maps.app.goo.gl/Zr3j35osjAHWBLfd7",
+        note: "In Poblacion, just minutes from the church. A relaxed resort stay, perfect if you’d like to turn our wedding into a little weekend getaway in Pulilan.",
+        images: ["/images/details/Hotel2.webp"],
+        hidden: false,
+      },
+      {
+        name: "Balai Alegria",
+        address: "Pulilan Regional Rd, Pulilan, 3005 Bulacan",
+        mapUrl: "https://maps.app.goo.gl/yG6V6wXhm8NyDfnc9",
+        note: "On Pulilan Regional Road, the same road as the church. A quiet, homey place to stay, with easy access to both the ceremony and the reception.",
+        images: ["/images/details/Hotel3.webp"],
         hidden: false,
       },
     ] as Hotel[],
   },
 
   motif: [
-    { name: "Olive Green", hex: "#6B6B1E" },
-    { name: "Sage Green", hex: "#9CAB62" },
-    { name: "Blush Pink", hex: "#F2B5A8" },
-    { name: "Dusty Rose", hex: "#D27A72" },
-    { name: "Light Brown", hex: "#C49A72" },
-    { name: "Burgundy", hex: "#7A1F2B" },
-    { name: "Gray", hex: "#8A8A88" },
+    { name: "Powder Blue", hex: "#B0CBE8" },
+    { name: "Dusty Blue", hex: "#829FC2" },
+    { name: "Steel Blue", hex: "#6685AA" },
+    { name: "Navy Blue", hex: "#1F3B63" },
+    { name: "Blue Gray", hex: "#A6B5C8" },
   ],
 
   dressCode: {
     subtitle: "For our guests", // under the title; "" = none
-    guideImage: "/images/details/AttireGuide.png", // attire illustration under the banner; "" = none
+    guideImage: "/images/details/guestAttire.webp", // attire illustration under the banner; "" = none
     showGuide: true,
     kind: "Semi Formal/Formal", // heading above the color circles; "" = none
     showMotif: true, // the color circles
@@ -135,7 +154,7 @@ export const defaultWedding = {
         title: "Guests",
         gentlemen: "Semi formal / formal attire in our color shades",
         ladies: "Semi formal / formal attire in our color shades",
-        colors: ["#9DA261", "#E7B0AA", "#C37A80", "#5A1D2A"],
+        colors: ["#B0CBE8", "#829FC2", "#6685AA", "#1F3B63", "#A6B5C8"],
         note: "Please do not wear white.",
         image: "",
         hidden: false,
@@ -169,7 +188,7 @@ export const defaultWedding = {
   // label = heading on the site, ask = the "Will you be …?" text. e.g. { label: "Candle Sponsors", ask: "our candle sponsor" }
   customRoles: [] as CustomRole[],
   // the line under "The Entourage" heading: the two families' surnames
-  entourageFamilies: "Padre – Doce",
+  entourageFamilies: "", // TODO: the two families' surnames, e.g. "Santos – Cruz"
   // No names in the code: every invite (and so the whole Entourage) comes from the "Invites" tab
   // of the Google Sheet, loaded through the Apps Script web app (see lib/content.ts).
   invites: [] as Invite[],
@@ -178,7 +197,7 @@ export const defaultWedding = {
     "We invite you to join us as we receive the blessing of God on our marriage and share the joy of this beautiful beginning of our life together.",
 
   rsvp: {
-    deadline: "December 17, 2026", // TODO: confirm RSVP deadline with the couple
+    deadline: "January 3, 2027", // TODO: confirm RSVP deadline with the couple
     // "A note on guests"
     message:
       "We can’t wait to celebrate with you! Please note that we are unable to extend invitations beyond those listed due to limited seating. Thank you for understanding!",
@@ -300,7 +319,7 @@ export const defaultWedding = {
     todayText: "Today is the day",
     // handwritten captions on the 12 collage prints (only the polaroids — 1, 3, 5, 7, 8, 10, 12 — show one)
     captions: ["first chapter", "", "you & me", "", "forever", "", "us, always", "", "", "♡", "", "2027"] as string[],
-    bouquet: "/decoration/orchid-calla.webp", // transparent image over an envelope corner; "" = none (see BOUQUETS in lib/opening.ts)
+    bouquet: "/decoration/hydrangea-corner.webp", // transparent image over an envelope corner; "" = none (see BOUQUETS in lib/opening.ts)
     bouquetSide: "left" as "left" | "right",
     dust: true, // floating golden specks
     colors: {} as Record<string, string>, // envelope / liner / seal colours, see lib/opening.ts ({} = original)
@@ -321,15 +340,15 @@ export const defaultWedding = {
       thanks: { m: "/images/thanks-m.webp", d: "/images/thanks-d.webp" },
       card: { d: "/images/landscape/couples%20(24).webp" },
       // photos fanned out of the envelope, either side of the card (opening screen)
-      envLeft: { m: "/images/portrait/couples%20(20).webp" },
-      envRight: { m: "/images/portrait/couples%20(22).webp" },
-      envCenter: { m: "/images/portrait/couples%20(21).webp" },
+      envLeft: { m: "/images/portrait/couples%20(12).webp" },
+      envRight: { m: "/images/portrait/couples%20(14).webp" },
+      envCenter: { m: "/images/portrait/couples%20(17).webp" },
     } as Record<PhotoSlotKey, PhotoSlot>,
     // Save the Date top photo on phones: crossfades through these portrait photos (empty = use the slot above)
     savedateSlides: [
       "/images/portrait/couples%20(15).webp",
       "/images/portrait/couples%20(14).webp",
-      "/images/portrait/couples%20(30).webp",
+      "/images/portrait/couples%20(5).webp",
     ] as string[],
     gallery: [
       "/images/g1-m.webp", "/images/g2-d.webp", "/images/g3-m.webp", "/images/g4-d.webp",

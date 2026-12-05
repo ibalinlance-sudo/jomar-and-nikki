@@ -1,4 +1,5 @@
 "use client";
+import CoupleNames from "./CoupleNames";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useWedding } from "./WeddingProvider";
 import { weekdayOf } from "@/lib/date";
@@ -172,7 +173,7 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
       <div className="intro-content">
         <header className="intro-head">
           {o.eyebrow && <p className="intro-eyebrow">{o.eyebrow}</p>}
-          <h1 className="intro-names">{wedding.bride} <span className="amp">&amp;</span> {wedding.groom}</h1>
+          <h1 className={`intro-names ${wedding.namesImage ? "has-names-art" : ""}`}><CoupleNames /></h1>
           <p className="intro-date">{weekday} <i /> {wedding.dateLabel}</p>
         </header>
 
@@ -191,7 +192,7 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
               <span className="card-body">
                 {o.invited && <span className="card-invited">{o.invited}</span>}
                 {o.to && <span className="card-to">{o.to}</span>}
-                <span className="card-names">{wedding.bride} <i>&amp;</i> {wedding.groom}</span>
+                <span className="card-names">{wedding.groom} <i>&amp;</i> {wedding.bride}</span>
                 <span className="card-when">
                   <span>{weekday.slice(0, 3)}</span>
                   <b>{Number(wedding.dateISO.slice(8, 10))}</b>
@@ -248,10 +249,8 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
             </span>
           )}
 
-          <span className="env-seal">
-            <span className="seal-half seal-l"><SealBody id="l" p={pal} /></span>
-            <span className="seal-half seal-r"><SealBody id="r" p={pal} /></span>
-          </span>
+          {/* wax seal (wedding.sealImage): lifts off whole as the flap opens */}
+          <span className="env-seal"><img src={wedding.sealImage} alt="" fetchPriority="high" /></span>
         </button>
 
         {o.hint && <p className="intro-hint"><span className="hint-dot" /> {o.hint}</p>}
@@ -297,9 +296,9 @@ function Flourish({ sprig }: { sprig?: boolean }) {
 }
 
 /* ───────── envelope artwork (SVG) ───────── */
-// Matte envelope, striped liner with line-drawn peonies, wax seal. Colours come from the dashboard (lib/opening.ts).
+// Matte envelope, striped liner with line-drawn peonies. Colours come from the dashboard (lib/opening.ts).
 
-const SHADOW = "#252b0a";
+const SHADOW = "#0e2240";
 type P = { p: OpeningPalette };
 
 // matte paper: fine tooth + soft mottling, multiplied over the flat colour
@@ -484,45 +483,6 @@ function EnvelopeLiner({ id, p }: P & { id: string }) {
       <defs><LinerPattern id={id} p={p} /></defs>
       <rect width="600" height="414" rx="5" fill={p.env} />
       <rect x="22" y="20" width="556" height="394" rx="3" fill={`url(#liner-${id})`} />
-    </svg>
-  );
-}
-
-function SealBody({ id, p }: P & { id: string }) {
-  return (
-    <>
-      <WaxSeal id={id} p={p} />
-      <span className="seal-mono seal-mono-shadow"><Monogram /></span>
-      <span className="seal-mono seal-mono-light"><Monogram /></span>
-      <span className="seal-mono"><Monogram /></span>
-    </>
-  );
-}
-
-// warm wine wax seal (no blue in the reds, so it never reads violet) with a soft gold rim and the stamped monogram
-function WaxSeal({ id, p }: P & { id: string }) {
-  return (
-    <svg className="seal-svg" viewBox="0 0 120 120" aria-hidden>
-      <defs>
-        <radialGradient id={`waxG-${id}`} cx="36%" cy="30%" r="75%">
-          <stop offset="0" stopColor={p.waxHi} /><stop offset=".45" stopColor={p.wax} /><stop offset="1" stopColor={p.waxDark} />
-        </radialGradient>
-        <radialGradient id={`waxInner-${id}`} cx="60%" cy="65%" r="70%">
-          <stop offset="0" stopColor={p.waxIn1} /><stop offset="1" stopColor={p.waxIn2} />
-        </radialGradient>
-        <filter id={`waxShadow-${id}`} x="-30%" y="-30%" width="160%" height="160%">
-          <feDropShadow dx="1" dy="4" stdDeviation="3.5" floodColor="#1a0406" floodOpacity=".55" />
-        </filter>
-      </defs>
-      {/* irregular poured-wax edge */}
-      <path filter={`url(#waxShadow-${id})`} fill={`url(#waxG-${id})`}
-        d="M60 4 C 74 3, 82 9, 92 12 C 104 16, 109 26, 113 37 C 118 48, 116 58, 117 68 C 118 82, 111 92, 102 101 C 93 110, 82 115, 68 116 C 55 118, 44 117, 33 111 C 21 105, 12 97, 7 85 C 2 73, 3 62, 4 51 C 5 39, 10 27, 19 19 C 29 10, 44 5, 60 4 Z" />
-      {/* stamped recess */}
-      <circle cx="60" cy="60" r="38" fill={`url(#waxInner-${id})`} />
-      <circle cx="60" cy="60" r="38" fill="none" stroke="#26070c" strokeOpacity=".5" strokeWidth="2" />
-      <circle cx="60" cy="60" r="40.5" fill="none" stroke="#d2a26f" strokeOpacity=".32" strokeWidth="1.5" />
-      {/* glossy highlight */}
-      <ellipse cx="40" cy="30" rx="16" ry="7" fill="#fff" fillOpacity=".16" transform="rotate(-30 40 30)" />
     </svg>
   );
 }

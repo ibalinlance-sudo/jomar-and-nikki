@@ -115,7 +115,7 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
           <div className="db-brand">
             <span className="db-mono" style={{ WebkitMaskImage: `url("${c.monogramImage}")`, maskImage: `url("${c.monogramImage}")` }} />
             <div>
-              <strong>{c.bride} &amp; {c.groom}</strong>
+              <strong>{c.groom} &amp; {c.bride}</strong>
               <small className="db-desk-only">Invitation dashboard</small>
               <small className={`db-mob-status db-status-${dirty ? "dirty" : status.kind === "err" ? "err" : "ok"}`}>
                 {status.kind === "saving" ? "Saving…" : dirty ? "Unsaved changes" : "All changes saved"}
@@ -187,6 +187,12 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
                   <PhotoPicker label="Monogram image" value={c.monogramImage} enabled={connected} keepPng maxEdge={1200} library={false}
                     onChange={(v) => up((d) => { d.monogramImage = v || "/monogram/monogram-web.png"; })}
                     hint="Transparent PNG with dark shapes. The site recolours it automatically." />
+                  <PhotoPicker label="Wax seal (envelope)" value={c.sealImage} enabled={connected} keepPng maxEdge={600} library={false}
+                    onChange={(v) => up((d) => { d.sealImage = v || "/monogram/seal-web.webp"; })}
+                    hint="Transparent PNG of the seal on the envelope. It lifts off when the envelope opens." />
+                  <PhotoPicker label="Names artwork (hero & opening)" value={c.namesImage} enabled={connected} keepPng maxEdge={1800} library={false}
+                    onChange={(v) => up((d) => { d.namesImage = v; })}
+                    hint="Transparent PNG of the names in calligraphy, shown instead of typed names. Remove it to use the typed names." />
                   <div>
                     <Grid>
                       <Text label="Initial 1" value={c.monogram[0]} onChange={(v) => up((d) => { d.monogram[0] = v; })} />
@@ -220,7 +226,7 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
           {tab === "opening" && <OpeningEditor c={c} up={up} connected={connected} />}
 
           {tab === "style" && (
-            <ThemeEditor theme={c.theme} enabled={connected} couple={`${c.bride} & ${c.groom}`} onChange={(t) => up((d) => { d.theme = { ...t, sizes: t.sizes ?? {} }; })} />
+            <ThemeEditor theme={c.theme} enabled={connected} couple={`${c.groom} & ${c.bride}`} onChange={(t) => up((d) => { d.theme = { ...t, sizes: t.sizes ?? {} }; })} />
           )}
 
           {tab === "venues" && (
@@ -438,7 +444,7 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
                 if (h.has(id)) h.delete(id); else h.add(id);
                 d.rsvp.hiddenWishes = [...h];
               })}
-              tables={c.seating?.tables ?? {}} couple={`${c.bride} & ${c.groom}`}
+              tables={c.seating?.tables ?? {}} couple={`${c.groom} & ${c.bride}`}
               onSetTable={(key, table) => up((d) => {
                 const t = { ...(d.seating?.tables ?? {}) };
                 if (table.trim()) t[key] = table; else delete t[key];

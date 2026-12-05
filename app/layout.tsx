@@ -11,11 +11,11 @@ const script = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--f
 
 export async function generateMetadata(): Promise<Metadata> {
   const w = await getContent();
-  const couple = `${w.bride} & ${w.groom}`;
+  const couple = `${w.groom} & ${w.bride}`;
   return {
     metadataBase: new URL(siteUrl),
     applicationName: couple,
-    keywords: [couple, `${w.bride} and ${w.groom}`, "wedding", "wedding invitation", "RSVP", w.dateLabel, w.ceremony.name, w.hashtag].filter(Boolean),
+    keywords: [couple, `${w.groom} and ${w.bride}`, "wedding", "wedding invitation", "RSVP", w.dateLabel, w.ceremony.name, w.hashtag].filter(Boolean),
     authors: [{ name: couple }],
     creator: couple,
     category: "wedding",
@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#511d29", colorScheme: "light", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#13305e", colorScheme: "light", width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // fonts & colours chosen in the dashboard (validated in lib/theme.ts)

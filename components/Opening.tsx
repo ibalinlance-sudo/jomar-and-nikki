@@ -102,9 +102,9 @@ export default function Opening() {
       later(400, "ready");
       return;
     }
-    // seal cracks + flap opens → card is drawn out (it stays in the envelope) → photos fan out + "View Invitation"
+    // seal lifts off + flap opens → card is drawn out (it stays in the envelope) → photos fan out + "View Invitation"
     setStage("opening");
-    // seal cracks (0–1s) · flap peels open slowly (0.75–2.85s) · card drawn out (2.9–5.5s) · waits for the button
+    // seal lifts off (0–1s) · flap peels open slowly (0.75–2.85s) · card drawn out (2.9–5.5s) · waits for the button
     later(2900, "rising");
     later(5500, "ready");
   };
@@ -161,7 +161,7 @@ export default function Opening() {
           </div>
         </div>
         <div className="menu-panel">
-          <p className="menu-eyebrow">The Wedding of {wedding.bride} &amp; {wedding.groom}</p>
+          <p className="menu-eyebrow">The Wedding of {wedding.groom} &amp; {wedding.bride}</p>
           <ol>
             {sections.map(([label, id], i) => (
               <li key={id} style={{ transitionDelay: menu ? `${0.15 + i * 0.05}s` : "0s" }}>
