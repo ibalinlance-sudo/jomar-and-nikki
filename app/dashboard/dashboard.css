@@ -1015,3 +1015,13 @@
   .db-fold > summary { padding: 12px; }
   .db-fold-body { padding: 2px 12px 12px; }
 }
+
+/* Order of the Day: illustration picker */
+.db-tlicon { display: block; width: 64px; height: 48px; background: var(--db-brand); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+.db-tlicon-sm { width: 40px; height: 30px; flex-shrink: 0; }
+.db-tlpick { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.db-tlpick button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px 8px; border: 1px solid var(--db-line); border-radius: 10px; background: #fff; cursor: pointer; color: var(--db-soft); font: inherit; }
+.db-tlpick button:hover { border-color: var(--db-gold); }
+.db-tlpick button.on { border-color: var(--db-brand); box-shadow: 0 0 0 1px var(--db-brand); color: var(--db-ink); background: rgba(81,29,41,.04); }
+.db-tlpick small { font-size: .72rem; line-height: 1.2; text-align: center; }
+.db-tlnone { display: grid; place-items: center; width: 64px; height: 48px; color: var(--db-soft); }

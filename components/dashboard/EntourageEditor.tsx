@@ -9,9 +9,9 @@ const CARDS: { title: string; groups: Group[]; cols?: 2 | 3 }[] = [
   { title: "Parents", groups: ["parentsGroom", "parentsBride"] },
   { title: "Principal sponsors", groups: ["ninongs", "ninangs"] },
   { title: "Secondary sponsors", groups: ["candleSponsors", "veilSponsors", "cordSponsors"], cols: 3 },
-  { title: "Best man & matron of honor", groups: ["bestMan", "maidOfHonor"] },
+  { title: "Best man & maid of honor", groups: ["bestMan", "maidOfHonor"] },
   { title: "Groomsmen & bridesmaid", groups: ["groomSquad", "brideSquad"] },
-  { title: "Bearers & flower girls", groups: ["bearers", "flowerGirls"] },
+  { title: "Bearers & little attendants", groups: ["bearers", "faithBelles", "papalBelles", "flowerGirls"] },
 ];
 
 export const autoNickname = (name: string) => name.trim().split(/\s+/)[0] ?? "";

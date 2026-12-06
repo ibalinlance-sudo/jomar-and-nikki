@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import qrcode from "qrcode-generator";
 import { useWedding, usePhotoSlot } from "./WeddingProvider";
+import { iconFor, iconUrl } from "@/lib/timeline";
 
 const SLIDE_MS = 5000;
 
@@ -94,6 +95,59 @@ function Venue({ v, i }: { v: ReturnType<typeof useWedding>["ceremony"]; i: numb
   );
 }
 
+/** Order of the day: the centre line fills as you scroll, each moment slides in from its side and its dot lights up once passed. */
+function Timeline({ items }: { items: ReturnType<typeof useWedding>["schedule"] }) {
+  const ref = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const ol = ref.current;
+    if (!ol) return;
+    const lis = Array.from(ol.children) as HTMLElement[];
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      ol.style.setProperty("--p", "1");
+      lis.forEach((li) => li.classList.add("in", "passed"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
+      { rootMargin: "0px 0px -12% 0px", threshold: 0.2 },
+    );
+    lis.forEach((li) => io.observe(li));
+
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const mid = window.innerHeight * 0.6;
+      const r = ol.getBoundingClientRect();
+      ol.style.setProperty("--p", String(Math.min(1, Math.max(0, (mid - r.top) / r.height))));
+      lis.forEach((li) => { const b = li.getBoundingClientRect(); li.classList.toggle("passed", b.top + b.height / 2 < mid); });
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
+  }, [items]);
+
+  return (
+    <ol ref={ref} className="tl reveal">
+      {items.map((s, i) => {
+        const src = iconFor(s);
+        return (
+          <li key={s.label + i} className={i % 2 ? "flip" : undefined}>
+            {src && <span className="tl-icon" aria-hidden style={{ ["--src" as string]: `url("${iconUrl(src)}")` }} />}
+            <span className="tl-dot" aria-hidden />
+            <span className="tl-text">
+              <span className="tl-label">{s.label}</span>
+              {s.note && <span className="tl-note">{s.note}</span>}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 export default function Venues() {
   const wedding = useWedding();
 
@@ -115,18 +169,7 @@ export default function Venues() {
             <header className="sec-head reveal">
               <p className="eyebrow">Order of the Day</p>
             </header>
-            <ol className="tl reveal" style={{ ["--n" as string]: wedding.schedule.length }}>
-              {wedding.schedule.map((s, i) => (
-                <li key={s.label + i} style={{ ["--i" as string]: i }}>
-                  <span className="tl-time">{s.time}</span>
-                  <span className="tl-dot" aria-hidden />
-                  <span className="tl-text">
-                    <span className="tl-label">{s.label}</span>
-                    {s.note && <span className="tl-note">{s.note}</span>}
-                  </span>
-                </li>
-              ))}
-            </ol>
+            <Timeline items={wedding.schedule} />
           </div>
         )}
       </div>

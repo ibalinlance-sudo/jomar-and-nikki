@@ -61,6 +61,7 @@ export default function DressCode() {
                     <div className="acc-panel" role="region" aria-hidden={!isOpen}>
                       <div>
                         <div className="acc-content">
+                          {g.intro && <p className="acc-intro">{g.intro}</p>}
                           {g.image && <img className="acc-img" src={g.image} alt={`${g.title} attire`} loading="lazy" decoding="async" />}
                           {(g.gentlemen || g.ladies) && (
                             <div className="attire">

@@ -1,4 +1,4 @@
-import { defaultWedding, mergeContent, type Wedding } from "./wedding";
+import { defaultWedding, mergeContent, upgradeContent, type Wedding } from "./wedding";
 import { appsScriptConfigured, scriptGet } from "./appsScript";
 import { normalizeInvites } from "./entourage";
 
@@ -19,7 +19,7 @@ export async function getContent(opts: { fresh?: boolean } = {}): Promise<Loaded
       opts.fresh ? { cache: "no-store" } : { next: { revalidate: 300, tags: [CONTENT_TAG] } }
     );
     if (!res.ok) return defaultWedding;
-    const content = res.content ? mergeContent(defaultWedding, res.content) : { ...defaultWedding };
+    let content = res.content ? mergeContent(defaultWedding, res.content) : { ...defaultWedding };
     // A saved photo slot replaces the default one as a whole, so a phone/computer photo removed in the
     // dashboard stays removed instead of falling back to the built-in default.
     const savedSlots = (res.content as { photos?: { slots?: Record<string, unknown> } } | undefined)?.photos?.slots;
@@ -28,6 +28,7 @@ export async function getContent(opts: { fresh?: boolean } = {}): Promise<Loaded
         if (v && typeof v === "object" && !Array.isArray(v)) (content.photos.slots as Record<string, unknown>)[k] = { ...v };
       }
     }
+    content = upgradeContent(content, res.content); // after the saved slots, so an upgrade can replace one
     content.invites = normalizeInvites(res.invites); // [] until the Invites tab exists
     // the current Code.gs always sends `invites` (null when the tab is missing); older deployments don't send it
     const invitesSource: InvitesSource = Array.isArray(res.invites) ? "sheet" : res.invites === null ? "no-tab" : "old-script";

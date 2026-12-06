@@ -6,11 +6,11 @@ import type { CustomRole, Invite, InviteStatus, Wedding } from "./wedding";
 
 export type Group =
   | "parentsGroom" | "parentsBride" | "ninongs" | "ninangs" | "candleSponsors" | "veilSponsors" | "cordSponsors"
-  | "bestMan" | "maidOfHonor" | "groomSquad" | "brideSquad" | "bearers" | "flowerGirls" | "custom";
+  | "bestMan" | "maidOfHonor" | "groomSquad" | "brideSquad" | "bearers" | "faithBelles" | "papalBelles" | "flowerGirls" | "custom";
 export type Slot = { group: Group; sub?: string }; // sub = bearer title ("Ring Bearer") or a custom role's label
 
 // In the order of the printed entourage. (Keys kept from earlier versions so saved invites keep their place:
-// maidOfHonor = Matron of Honor, groomSquad = Groomsmen, brideSquad = Bridesmaid, ninongs/ninangs = Principal Sponsors.)
+// maidOfHonor = Maid of Honor, flowerGirls = Flower Belles, groomSquad = Groomsmen, brideSquad = Bridesmaid, ninongs/ninangs = Principal Sponsors.)
 export const GROUPS: { key: Group; label: string; add: string }[] = [
   { key: "parentsGroom", label: "Parents of the Groom", add: "Add parent of the groom" },
   { key: "parentsBride", label: "Parents of the Bride", add: "Add parent of the bride" },
@@ -20,11 +20,13 @@ export const GROUPS: { key: Group; label: string; add: string }[] = [
   { key: "veilSponsors", label: "Veil Sponsors", add: "Add veil sponsor" },
   { key: "cordSponsors", label: "Cord Sponsors", add: "Add cord sponsor" },
   { key: "bestMan", label: "Best Man", add: "Add best man" },
-  { key: "maidOfHonor", label: "Matron of Honor", add: "Add matron of honor" },
+  { key: "maidOfHonor", label: "Maid of Honor", add: "Add maid of honor" },
   { key: "groomSquad", label: "Groomsmen", add: "Add groomsman" },
   { key: "brideSquad", label: "Bridesmaid", add: "Add bridesmaid" },
   { key: "bearers", label: "Bearers", add: "Add bearer" },
-  { key: "flowerGirls", label: "Flower Girls", add: "Add flower girl" },
+  { key: "faithBelles", label: "Faith Belle", add: "Add faith belle" },
+  { key: "papalBelles", label: "Papal Blessing Belle", add: "Add papal blessing belle" },
+  { key: "flowerGirls", label: "Flower Belles", add: "Add flower belle" },
   { key: "custom", label: "Other roles", add: "Add person" },
 ];
 
@@ -58,6 +60,8 @@ export function slotOf(role: string, custom: CustomRole[] = []): Slot | null {
   if (/candle/.test(r)) return { group: "candleSponsors" };
   if (/veil/.test(r)) return { group: "veilSponsors" };
   if (/\bcord\b/.test(r)) return { group: "cordSponsors" };
+  if (/faith\s*belle/.test(r)) return { group: "faithBelles" };
+  if (/papal|blessing\s*belle/.test(r)) return { group: "papalBelles" };
   const c = customRoleOf(role, custom);
   if (c) return { group: "custom", sub: c.label.trim() || c.ask.trim() };
   if (/best\s*man/.test(r)) return { group: "bestMan" };
@@ -67,7 +71,7 @@ export function slotOf(role: string, custom: CustomRole[] = []): Slot | null {
   if (/ninong|godfather|principal\s*sponsor/.test(r)) return { group: "ninongs" };
   const bearer = r.match(/(?:^|\s)(?!(?:our|the|a|my)\s)([a-z]+)\s+bearer/);
   if (bearer || /\bbearer\b/.test(r)) return { group: "bearers", sub: title(bearer ? `${bearer[1]} bearer` : "bearer") };
-  if (/flower\s*girl/.test(r)) return { group: "flowerGirls" };
+  if (/flower\s*(girl|belle)/.test(r)) return { group: "flowerGirls" };
   if (/groomsm[ae]n|groom'?s\s+(squad|side|men)/.test(r)) return { group: "groomSquad" };
   if (/bridesmaid|bride'?s\s+(squad|side|maid)/.test(r)) return { group: "brideSquad" };
   return null;
@@ -84,11 +88,13 @@ export function roleFor(s: Slot, w: Pick<Wedding, "groom" | "bride">): string {
     case "veilSponsors": return "our veil sponsor";
     case "cordSponsors": return "our cord sponsor";
     case "bestMan": return `${w.groom}’s Best Man`;
-    case "maidOfHonor": return `${w.bride}’s Matron of Honor`;
+    case "maidOfHonor": return `${w.bride}’s Maid of Honor`;
     case "groomSquad": return "one of our groomsmen";
     case "brideSquad": return "one of our bridesmaids";
     case "bearers": return `our ${(s.sub || "Bearer").trim().toLowerCase().replace(/^bible\b/, "Bible")}`;
-    case "flowerGirls": return "our flower girl";
+    case "faithBelles": return "our Faith Belle";
+    case "papalBelles": return "our Papal Blessing Belle";
+    case "flowerGirls": return "our flower belle";
     case "custom": return s.sub ? `our ${s.sub.replace(/s$/, "").toLowerCase()}` : "";
   }
 }

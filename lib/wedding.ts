@@ -1,10 +1,13 @@
 import { DEFAULT_ORDER } from "./sections";
 import type { CustomFont, FontRole, Sizes } from "./theme";
+import type { ScheduleItem } from "./timeline";
 // ─────────────────────────────────────────────────────────────
 //  ALL INVITATION CONTENT LIVES HERE — edit this file per client.
 // ─────────────────────────────────────────────────────────────
 
 export const defaultWedding = {
+  // Bumped when the built-in content changes in a way that must replace what the dashboard saved (see upgradeContent).
+  contentVersion: 4,
   // The site shows the groom first: "Jomar & Nikki"
   groom: "Jomar",
   bride: "Nikki",
@@ -79,16 +82,19 @@ export const defaultWedding = {
     ] as StoryChapter[],
   },
 
-  // Order of the day (edit times in the dashboard)
-  schedule: [ // TODO: confirm the times after the ceremony with the couple
-    { time: "9:00 AM", label: "Guest Arrival", note: "Please be seated before the bridal entrance" },
-    { time: "9:30 AM", label: "Wedding Ceremony", note: "Diocesan Shrine and Parish of San Isidro Labrador" },
-    { time: "10:45 AM", label: "Family & Entourage Photos", note: "At the church, right after the ceremony" },
-    { time: "11:30 AM", label: "Reception Begins", note: "De Guzman Resort and Pavilion" },
-    { time: "12:00 PM", label: "Wedding Lunch" },
-    { time: "1:30 PM", label: "Toasts, First Dance & Program" },
-    { time: "3:00 PM", label: "Send-off" },
-  ] as { time: string; label: string; note?: string }[],
+  // Order of the day: each moment has a name, an optional note and an illustration (see lib/timeline.ts). Edit in the dashboard.
+  schedule: [ // TODO: confirm the moments after the ceremony with the couple
+    { label: "Entourage Call Time", note: "For the bridal party and family", icon: "entourage" },
+    { label: "Guest Arrival", note: "Please be seated before the bridal entrance", icon: "guests" },
+    { label: "Wedding Ceremony", note: "Diocesan Shrine and Parish of San Isidro Labrador", icon: "rings" },
+    { label: "Family & Entourage Photos", note: "At the church, right after the ceremony", icon: "camera" },
+    { label: "Reception Begins", note: "De Guzman Resort and Pavilion", icon: "program" },
+    { label: "Cocktail Hour", icon: "cocktail" },
+    { label: "Wedding Lunch", icon: "dinner" },
+    { label: "Cake Cutting", icon: "cake" },
+    { label: "Toasts, First Dance & Program", icon: "dance" },
+    { label: "Send-off", icon: "car" },
+  ] as ScheduleItem[],
 
   // Where to Stay: recommended hotels for out-of-town guests (the section hides itself when the list is empty)
   accommodation: {
@@ -126,36 +132,37 @@ export const defaultWedding = {
   },
 
   motif: [
-    { name: "Powder Blue", hex: "#B0CBE8" },
-    { name: "Dusty Blue", hex: "#829FC2" },
-    { name: "Steel Blue", hex: "#6685AA" },
-    { name: "Navy Blue", hex: "#1F3B63" },
-    { name: "Blue Gray", hex: "#A6B5C8" },
+    { name: "Slate Blue", hex: "#555F7D" },
+    { name: "Cornflower Blue", hex: "#87A5CD" },
+    { name: "Dusty Blue", hex: "#91A5B9" },
+    { name: "Dusty Rose", hex: "#AF827D" },
+    { name: "Blush Pink", hex: "#F0E1E1" },
   ],
 
   dressCode: {
     subtitle: "For our guests", // under the title; "" = none
-    guideImage: "/images/details/guestAttire.webp", // attire illustration under the banner; "" = none
+    guideImage: "/images/details/guest.webp", // attire illustration under the banner; "" = none
     showGuide: true,
     kind: "Semi Formal/Formal", // heading above the color circles; "" = none
     showMotif: true, // the color circles
-    intro: "You may choose any of the colors above in a semi-formal or formal attire.", // "" = none
+    intro: "You may choose any of the colors above in a semi-formal or formal attire. No shades of white, please.", // "" = none
     showGroups: true, // the Principal Sponsors / Guests dropdowns
     groups: [
       {
         title: "Principal Sponsors",
-        gentlemen: "Ninongs — Black suit and pants",
-        ladies: "Ninangs — Neutral color gown",
-        colors: ["#181818", "#D8C7B5", "#B9A38E"],
-        image: "",
+        intro: "We kindly ask our Ninangs and Ninongs to dress in elegant and formal attire as they celebrate this special day with us.",
+        gentlemen: "Ninong — Black Suit and Tie",
+        ladies: "Ninang — Silver/Gray Long Gown",
+        colors: ["#1A1A1A", "#A9A9B0", "#C9C9CF"],
+        image: "/images/details/sponsors.webp",
         hidden: false,
       },
       {
         title: "Guests",
         gentlemen: "Semi formal / formal attire in our color shades",
         ladies: "Semi formal / formal attire in our color shades",
-        colors: ["#B0CBE8", "#829FC2", "#6685AA", "#1F3B63", "#A6B5C8"],
-        note: "Please do not wear white.",
+        colors: ["#555F7D", "#87A5CD", "#91A5B9", "#AF827D", "#F0E1E1"],
+        note: "No shades of white, please.",
         image: "",
         hidden: false,
       },
@@ -267,7 +274,7 @@ export const defaultWedding = {
     intro: "Scan to open our invitation, share it with family and friends, and send us the photos you take on our day.",
     albumUrl: "",
     scan: true, // QR code + "Save QR"
-    share: true, // share buttons, copy link, hashtag
+    share: false, // "II · Share the Invitation": share buttons, copy link, hashtag (hidden)
     uploads: true, // guests send their photos
   },
 
@@ -334,8 +341,8 @@ export const defaultWedding = {
       ceremony: { d: "/images/ceremony-d.webp" },
       reception: { d: "/images/reception-d.webp" },
       stay: { m: "/images/portrait/couples%20(3).webp", d: "/images/landscape/couples%20(3).webp" },
-      dresscode: { m: "/images/dresscode-m.webp", d: "/images/dresscode-d.webp" },
-      entourage: { m: "/images/entourage-m.webp", d: "/images/entourage-d.webp" },
+      dresscode: { m: "/images/portrait/couples%20(10).webp", d: "/images/portrait/couples%20(10).webp" },
+      entourage: { m: "/images/portrait/couples%20(6).webp", d: "/images/portrait/couples%20(6).webp" },
       rsvp: { m: "/images/rsvp-m.webp", d: "/images/rsvp-d.webp" },
       thanks: { m: "/images/thanks-m.webp", d: "/images/thanks-d.webp" },
       card: { d: "/images/landscape/couples%20(24).webp" },
@@ -373,7 +380,7 @@ export type PhotoSlot = { m?: string; d?: string };
 /** A recommended place to stay (Where to Stay section). */
 export type Hotel = { name: string; address: string; mapUrl: string; note?: string; images: string[]; hidden?: boolean };
 /** One dropdown in the Dress Code section (Principal Sponsors, Guests, …). */
-export type DressGroup = { title: string; gentlemen: string; ladies: string; colors: string[]; note?: string; image?: string; hidden?: boolean };
+export type DressGroup = { title: string; intro?: string; gentlemen: string; ladies: string; colors: string[]; note?: string; image?: string; hidden?: boolean };
 export type StoryChapter = { when: string; title: string; text: string; image: string; side?: "auto" | "left" | "right" };
 /** Which side a chapter's photo sits on: alternating, unless the chapter sets it. */
 export const photoSide = (c: StoryChapter, i: number): "left" | "right" =>
@@ -413,6 +420,29 @@ export function findInvite(w: Wedding, slug: string | null) {
 
 /** Content for the browser: the RSVP guest list stays on the server (guests search it through /api/rsvp). */
 export const forClient = <T extends Wedding>(w: T): T => ({ ...w, rsvp: { ...w.rsvp, guestList: [] } });
+
+/** Changes made in code that must replace what the dashboard saved earlier. The dashboard's next save stores
+ *  the result (with the new contentVersion), so each step runs only until then.
+ *  v2: new dress code (palette, attire images and text) and Snap & Share without the "Share" part.
+ *  v3: the Entourage banner photo. v4: the What to Wear banner photo. Call this after saved photo slots are applied. */
+export function upgradeContent(w: Wedding, saved: unknown): Wedding {
+  const v = Number((saved as { contentVersion?: unknown } | null)?.contentVersion ?? 0);
+  let out = w;
+  if (v < 2) {
+    const d = defaultWedding.dressCode;
+    out = {
+      ...out,
+      motif: defaultWedding.motif,
+      dressCode: { ...out.dressCode, guideImage: d.guideImage, showGuide: true, intro: d.intro, groups: d.groups },
+      snap: { ...out.snap, share: false },
+    };
+  }
+  const slot = (k: keyof Wedding["photos"]["slots"]) =>
+    (out = { ...out, photos: { ...out.photos, slots: { ...out.photos.slots, [k]: { ...defaultWedding.photos.slots[k] } } } });
+  if (v < 3) slot("entourage");
+  if (v < 4) slot("dresscode");
+  return { ...out, contentVersion: defaultWedding.contentVersion };
+}
 
 // Saved content wins; objects merge key by key so fields added later still get their defaults.
 export function mergeContent<T>(base: T, saved: unknown): T {

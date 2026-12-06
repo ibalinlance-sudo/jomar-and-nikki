@@ -46,10 +46,10 @@ export default function DressCodeEditor({ c, up, connected }: { c: Wedding; up: 
         <Check checked={dc.showGroups !== false} onChange={(v) => set({ showGroups: v })}>Show the group dropdowns (Principal Sponsors, Guests, …)</Check>
         <ObjectList<DressGroup> label="Groups" items={dc.groups} uploadsEnabled={connected} addLabel="Add group"
           onChange={(v) => set({ groups: v })}
-          make={() => ({ title: "", gentlemen: "", ladies: "", colors: [], note: "", image: "", hidden: false })}
+          make={() => ({ title: "", intro: "", gentlemen: "", ladies: "", colors: [], note: "", image: "", hidden: false })}
           titleOf={(it) => it.title} subOf={(it) => (it.hidden ? "hidden" : "")}
           fields={[
-            { key: "title", label: "Group", wide: true }, { key: "gentlemen", label: "Gentlemen" }, { key: "ladies", label: "Ladies" },
+            { key: "title", label: "Group", wide: true }, { key: "intro", label: "Description (optional)", type: "area" }, { key: "gentlemen", label: "Gentlemen" }, { key: "ladies", label: "Ladies" },
             { key: "colors", label: "Palette", type: "colors" }, { key: "note", label: "Note (optional)", wide: true },
             { key: "image", label: "Image (optional)", type: "photo", wide: true },
           ]}

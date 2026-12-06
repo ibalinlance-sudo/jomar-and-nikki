@@ -17,6 +17,7 @@ import OpeningEditor, { SlotEditor } from "./OpeningEditor";
 import SnapEditor from "./SnapEditor";
 import DressCodeEditor from "./DressCodeEditor";
 import StayEditor from "./StayEditor";
+import ScheduleEditor from "./ScheduleEditor";
 
 const NAV = [
   ["couple", "Couple & Date"], ["opening", "Opening"], ["layout", "Page Layout"], ["style", "Fonts & Colors"], ["venues", "Ceremony & Reception"], ["photos", "Photos & Video"], ["snap", "Snap & Share"], ["story", "Love Story"], ["stay", "Where to Stay"], ["dress", "Dress Code"],
@@ -243,11 +244,7 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
                     onChange={(v) => up((d) => { d[k].images = v; })} hint="Landscape photos work best. They wipe in one after another." />
                 </Card>
               ))}
-              <Card title="Day schedule">
-                <ObjectList label="Timeline" items={c.schedule} onChange={(v) => up((d) => { d.schedule = v; })} addLabel="Add moment"
-                  make={() => ({ time: "", label: "", note: "" })} titleOf={(it) => it.label} subOf={(it) => it.time}
-                  fields={[{ key: "time", label: "Time" }, { key: "label", label: "Moment" }, { key: "note", label: "Note (optional)", wide: true }]} />
-              </Card>
+              <ScheduleEditor c={c} up={up} />
             </Section>
           )}
 
